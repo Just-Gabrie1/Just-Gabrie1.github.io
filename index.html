@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gabriel · Cleaning, Babysitting & More in Fort Smith</title>
+<meta name="claude:search" content="A mobile-friendly services page for Gabriel, a Fort Smith side-gig business offering house cleaning, babysitting, and other odd jobs. Visitors pick the services they need and send a pre-filled text message to request a booking. Bright, friendly, soapy-blue look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4fafc;--card:#fff;--ink:#10303c;--muted:#4d6772;--line:#cfe3ea;--accent:#ffc93c;--accent-ink:#10303c;--sky:#d9eef5;--on-dark:#fff;--dark:#10303c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f26;--card:#14303a;--ink:#eaf5f8;--muted:#9bb8c3;--line:#27495a;--sky:#17394a;--dark:#06141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1f26;--card:#14303a;--ink:#eaf5f8;--muted:#9bb8c3;--line:#27495a;--sky:#17394a;--dark:#06141a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+main{max-width:640px;margin:0 auto;padding:0 20px 120px}
+.hero{padding:44px 0 28px}
+.hero h1{font-size:clamp(40px,12vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--muted);margin:16px 0 22px;max-width:30ch}
+.btn{display:inline-block;font:600 17px Figtree,sans-serif;padding:14px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;border:0;cursor:pointer;min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);margin-left:8px}
+section{padding:28px 0}
+h2{font-size:28px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.pick{display:grid;gap:12px}
+.svc{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;color:var(--ink);font:inherit;cursor:pointer}
+.svc h3{font-size:20px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.svc .price{font:600 15px Figtree,sans-serif;color:var(--muted);white-space:nowrap}
+.svc p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+.svc[aria-pressed="true"]{border-color:var(--ink);background:var(--sky);box-shadow:inset 6px 0 0 var(--accent)}
+.svc:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.svc .check{display:none}
+.svc[aria-pressed="true"] .check{display:inline}
+form{display:grid;gap:12px;margin-top:18px}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:4px}
+.note{font-size:14.5px;color:var(--muted);margin:0}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+.about{background:var(--sky);border-radius:22px;padding:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--dark);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;z-index:5}
+.bar a{flex:1;max-width:300px;text-align:center;font:600 16px Figtree,sans-serif;padding:13px;border-radius:999px;text-decoration:none;color:var(--on-dark);border:2px solid #3b5e6c;min-height:48px}
+.bar a.go{background:var(--accent);color:#10303c;border-color:var(--accent)}
+footer{color:var(--muted);font-size:14px;text-align:center;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Clean homes. Happy kids.</h1>
+    <p>Hi, I’m Gabriel. I clean, babysit and help out with odd jobs in Fort Smith.</p>
+    <a class="btn" href="#book">Request a booking</a>
+    <a class="btn alt" href="#services">See services</a>
+  </header>
+
+  <section id="services">
+    <h2>What I do</h2>
+    <p class="sub">Tap the ones you’re interested in, then send me a text.</p>
+    <div class="pick" id="pick">
+      <button class="svc" type="button" aria-pressed="false" data-name="House cleaning">
+        <h3><span>House cleaning <span class="check">✓</span></span><span class="price">from $25/hr</span></h3>
+        <p>Kitchens, bathrooms, floors, dusting. Regular visits or a one-time reset.</p>
+      </button>
+      <button class="svc" type="button" aria-pressed="false" data-name="Deep or move-out cleaning">
+        <h3><span>Deep or move-out clean <span class="check">✓</span></span><span class="price">from $50</span></h3>
+        <p>Inside ovens and fridges, baseboards, windows. Priced by the size of the place.</p>
+      </button>
+      <button class="svc" type="button" aria-pressed="false" data-name="Babysitting">
+        <h3><span>Babysitting <span class="check">✓</span></span><span class="price">from $15/hr</span></h3>
+        <p>Evenings and weekends. Dinner, bedtime routines, homework help, playtime.</p>
+      </button>
+      <button class="svc" type="button" aria-pressed="false" data-name="Odd jobs and errands">
+        <h3><span>Odd jobs and errands <span class="check">✓</span></span><span class="price">from $12</span></h3>
+        <p>Pet sitting, organizing, laundry, groceries, party cleanup and more.</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Request a booking</h2>
+    <p class="sub">This opens a text to me with your details filled in.</p>
+    <form id="form" onsubmit="return false">
+      <div><label for="n">Your name</label><input id="n" autocomplete="name"></div>
+      <div><label for="w">When do you need me?</label><input id="w" placeholder="Saturday morning, every other week…"></div>
+      <div><label for="d">Anything I should know?</label><textarea id="d" rows="3" placeholder="Size of home, number of kids, pets…"></textarea></div>
+      <button class="btn" id="send" type="button">Text me this request</button>
+      <p class="note" id="msg">Pick at least one service above first.</p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Why people book me</h2>
+    <ul class="list">
+      <li>I show up on time and text you when I’m on my way.</li>
+      <li>I bring my own supplies, or use yours if you prefer.</li>
+      <li>References available on request.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="about">
+      <h2>About me</h2>
+      <p style="margin:8px 0 0">Hi, I’m Gabriel, a high school student in Fort Smith who loves writing, drawing and helping out in the community. I’d love to help with whatever you need. I’m also on pace to graduate a year early and start college with 6 credits already done, which takes hard work and good time management, and I bring that same effort to every job.</p>
+    </div>
+  </section>
+
+  <footer>Gabriel · Fort Smith</footer>
+</main>
+
+<nav class="bar" aria-label="Contact">
+  <a href="tel:+14799740612">Call</a>
+  <a class="go" href="sms:+14799740612">Text me</a>
+</nav>
+
+<script>
+(function(){
+  var PHONE="+14799740612";
+  var picked=[];
+  var pick=document.getElementById("pick"), msg=document.getElementById("msg");
+  pick.addEventListener("click",function(e){
+    var b=e.target.closest(".svc"); if(!b) return;
+    var on=b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",on);
+    var n=b.dataset.name, i=picked.indexOf(n);
+    if(on&&i<0) picked.push(n); if(!on&&i>=0) picked.splice(i,1);
+    msg.textContent=picked.length?("Selected: "+picked.join(", ")):"Pick at least one service above first.";
+  });
+  document.getElementById("send").addEventListener("click",function(){
+    if(!picked.length){msg.textContent="Pick at least one service above first.";document.getElementById("services").scrollIntoView();return;}
+    var t="Hi! I’d like to book: "+picked.join(", ")+".";
+    var n=document.getElementById("n").value.trim(), w=document.getElementById("w").value.trim(), d=document.getElementById("d").value.trim();
+    if(w) t+=" When: "+w+".";
+    if(d) t+=" Details: "+d+".";
+    if(n) t+=" – "+n;
+    location.href="sms:"+PHONE+"?&body="+encodeURIComponent(t);
+  });
+})();
+</script>
+</body>
+</html>
